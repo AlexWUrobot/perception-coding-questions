@@ -1,0 +1,15 @@
+# Image / LiDAR Interview Questions
+
+Coding questions on perception, sensor fusion and LiDAR / camera geometry, each with a problem
+statement and a C++ solution.
+
+| Question | Topic | Files |
+|---|---|---|
+| Supported grid cells | Frame transforms, BEV occupancy grid, hashing | [problem](grid_cells/problem.md) · [solution](grid_cells/solution.cpp) |
+
+## Build and run
+
+```sh
+g++ -std=c++14 -O2 grid_cells/solution.cpp -o grid_cells_demo
+./grid_cells_demo
+```
