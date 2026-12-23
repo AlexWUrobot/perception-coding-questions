@@ -1,36 +1,31 @@
-# Supported Grid Cells from Multi-Frame Obstacle Points
+# Grid Cells Observed by Multiple Frames
 
 ## Problem
 
-A vehicle records a sequence of **frames**. Each frame contains obstacle points detected by a sensor,
-expressed in the sensor's **local** 2D coordinate system, together with the vehicle's pose in the
-**world** frame at that moment.
+Each frame contains validated obstacle points in its local coordinate system. Transform the points
+into a common world coordinate system, then return every grid cell observed in at least `min_support`
+distinct frames.
 
-For each frame, transform every point into world coordinates:
+### Requirements
 
-1. Rotate the point **counterclockwise** by the frame's `yaw` (radians).
-2. Translate it by `(tx, ty)`.
+- Rotate each point counterclockwise by the frame's `yaw` in radians, then translate it by `(tx, ty)`.
+- Compute the cell indices as `(floor(world_x / resolution), floor(world_y / resolution))`.
+- Each frame contributes at most one vote per cell, even if several of its points land in that cell.
+- Return each qualifying cell once, in any order. If no cells qualify, return `[]`.
+- Assume finite inputs, `resolution > 0`, `min_support >= 1`, and cell indices that fit in a signed
+  64-bit integer.
+
+---
+
+*The sections below are notes added after the interview; they are not part of the original
+problem.*
+
+## Transform
 
 ```
-wx = cos(yaw) * x - sin(yaw) * y + tx
-wy = sin(yaw) * x + cos(yaw) * y + ty
+world_x = cos(yaw) * x - sin(yaw) * y + tx
+world_y = sin(yaw) * x + cos(yaw) * y + ty
 ```
-
-The world is divided into square grid cells of side `resolution`. A world point `(wx, wy)` falls in
-the cell
-
-```
-(floor(wx / resolution), floor(wy / resolution))
-```
-
-with each index a 64-bit signed integer.
-
-Return every grid cell that is observed by **at least `min_support` distinct frames**.
-
-**Distinct** means each frame contributes **at most once** to a given cell: if several points of the
-same frame fall in the same cell, that frame still counts as one observation of the cell.
-
-The order of the returned cells does not matter.
 
 ## Signature
 

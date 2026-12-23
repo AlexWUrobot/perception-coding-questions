@@ -5,7 +5,7 @@ statement and a C++ solution.
 
 | Question | Topic | Files |
 |---|---|---|
-| Supported grid cells | Frame transforms, BEV occupancy grid, hashing | [problem](grid_cells/problem.md) · [solution](grid_cells/solution.cpp) |
+| Grid cells observed by multiple frames | Frame transforms, BEV occupancy grid, hashing | [problem](grid_cells/problem.md) · [solution](grid_cells/solution.cpp) |
 
 ## Build and run
 
