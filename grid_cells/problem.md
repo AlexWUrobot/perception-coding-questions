@@ -92,3 +92,5 @@ std::vector<Cell> supportedCells(
 - Floating-point points that lie exactly on a cell boundary after rotation can fall on either side.
 
 The solution with tests is in [solution.cpp](solution.cpp).
+
+中文詳細解說：[explanation_zh.md](explanation_zh.md)
